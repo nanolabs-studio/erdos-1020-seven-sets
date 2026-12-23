@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=27mm,bottom=25mm,headheight=24pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{sea}{HTML}{02665F}
+\definecolor{ink}{HTML}{102C36}
+\definecolor{line}{HTML}{A8C9C4}
+\definecolor{quiet}{HTML}{405F66}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+ pdftitle={Sharp stability for seven-sets without a three-point cover},
+ pdfauthor={Diego Roldan},pdfsubject={Seven-sets and covering triples}}
+\linespread{1.06}
+\setlength{\parskip}{5pt plus 1.3pt minus 1.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.12}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\bfseries Diego Roldan}
+\fancyhead[R]{\color{quiet}\sffamily\footnotesize Extremal set theory}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize 20 December 2026 \quad / \quad v2.0 \quad / \quad Presentation copy}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\J}{\mathcal J}
+\newcommand{\K}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\D}{\mathcal D}
+\newcommand{\hd}[1]{\par{\color{sea}\sffamily\bfseries #1}\enspace\ignorespaces}
+\newcommand{\start}[2]{\clearpage\pdfbookmark[1]{#2}{part#1}%
+{\color{sea}\small\sffamily\bfseries #1 \quad / \quad SEVEN-SETS}\par
+{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\file}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\C}[2]{\binom{#1}{#2}}
+\newcommand{\smC}[2]{\tbinom{#1}{#2}}
+\newcommand{\source}[2]{\href{#1}{\textsf{#2}}}
+\begin{document}
+\color{ink}\raggedbottom
+\pdfbookmark[1]{Results}{part01}
+{\small\color{sea}\sffamily\bfseries 01 \quad / \quad A COMPUTER-ASSISTED PROOF}\par
+\vspace{6pt}
+{\fontsize{24}{28}\selectfont\bfseries\sffamily Sharp stability for seven-sets\\without a three-point cover\par}
+\vspace{6pt}
+\hd{Abstract.} On 29 points, a family of seven-sets with no four pairwise disjoint members and no three-point cover has at most $888\,030$ members. Requiring at least 28 points in its union lowers this maximum by exactly $12\,181$. We classify equality in both problems. The second bound propagates to all larger ground sets by the Kruskal--Katona theorem. The finite part has 12 cases and an integer verifier. No optimization software is needed to check the witnesses.
+
+\hd{Notation.} Write $[n]=\{0,\ldots,n-1\}$. A family $\F\subseteq\binom{[n]}7$ is \emph{admissible} if its matching number is at most three and its covering number exceeds three. Its support is $\bigcup\F$. For a triple $S$, let $\D(S)$ consist of all seven-sets meeting $S$. Put
+\[
+ B(n)=\C n7-\C{n-3}7,\qquad H(n)=B(n)-\C{n-10}6+1.
+\]
+Write $\K(Q)=\binom Q7$ for $|Q|=27$. For pairwise disjoint $X,\{c\},E$ of sizes $2,1,7$, respectively, set
+\[
+ \HH(X,c,E)=\{A\in\C{[n]}7: A\cap X\ne\varnothing
+       \text{ or } (c\in A,\ A\cap E\ne\varnothing)\}\cup\{E\}.
+\]
+\hd{Theorem 1.} For $n\ge28$, the following are the maxima among admissible families. The last column gives all equality cases up to permutations of the ground set.
+\begin{center}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+$n$ & Support condition & Maximum & Equality\\
+\midrule
+$28,29$ & None & $888\,030$ & $\K(Q)$\\
+$29$ & At least 28 points & $875\,849$ & $\HH(X,c,E)$\\
+$30$ & None & $1\,109\,011$ & $\HH(X,c,E)$\\
+$\ge31$ & None & $H(n)$ & $\HH(X,c,E)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Four disjoint members of $\K$ would need 28 points. In $\HH$, the members avoiding $X$ pairwise intersect and have no common point. A covering triple would have to contain both points of $X$. Thus both examples are admissible and $|\HH|=H(n)$. The second row attains its maximum with all 29 points in the support.
+
+\hd{Context.} Frankl and Kupavskii [1] proposed the candidate sizes. Lopez [2] proved the cases $n=28$ and $n\ge31$ and identified 29 and 30 as unresolved in the restricted problem. Our argument uses a single finite calculation on 29 points. Page 8 derives the result at 30 and beyond, and page 9 gives a sharp distance bound.
+
+\start{02}{Shifts and the two forced sets}
+\hd{Reduction.} We follow the transfer argument in [2]. Write $A\preceq B$ for coordinatewise order of the increasing tuples. A shift $i\gets j$, $i<j$, replaces $j$ by $i$ in a member if it does not contain $i$ and the replacement is absent. Size is preserved and the matching number cannot increase. Indeed a new disjoint selection contains only one changed set, since all changed sets now contain $i$. Restore its $j$. If a second set in the selection uses $j$, the variant of that set using $i$ was already present and restores disjointness.
+
+Take effective shifts until the family is shifted (closed downwards under $\preceq$) or a shift would create a covering triple. In the latter case stop \emph{before} this step. The triple together with $j$ forms an irredundant cover $T$ of size four. Each $t\in T$ has a witness meeting $T$ only at $t$. Rename $T$ as $[4]$ and shift outside $T$. The single-point traces persist, forcing all $\{t,4,5,6,7,8,9\}$.
+
+Add all missing seven-sets in $[10]$. Each addition uses at least two points of $T$, so a disjoint selection of four involving one of them would need at least five points of $T$. Since every set in this level shifts within it, it persists under all subsequent shifts, preventing a covering triple. Since each effective shift decreases the total sum of labels, we reach a shifted admissible family at least as large as the original. Pages 6 and 7 control the reverse steps.
+
+\hd{Finite claim.} Let $\F$ now be shifted on $[29]$, admissible, with support of size at least 28. Write $e$ for the number of members avoiding $[3]$ (the \emph{exteriors}), $h$ for the number of absent sets meeting $[3]$, and $q=902\,980-|\F|=h-e$. We prove
+\[
+                  e\ge2\quad\Longrightarrow\quad q>27\,131.
+\]
+Assume the contrary. We obtain two positive tests without any spectral bound.
+
+\hd{Exterior test.} Shifting forces both $J\setminus\{t\}$ for $J=\{3,\ldots,10\}$ and $t=9,10$. Partition the 18 other points outside $[3]\cup J$ uniformly into three ordered six-sets. At centre $i\in[3]$ test its six-set and a uniform five-subset of it extended by either mark $t$. Each test includes $i$. At least one original test fails, for three successes together with an exterior are disjoint. If just one fails, both its marked tests fail too, using the corresponding $J\setminus\{t\}$. These classes are disjoint and each marginal is uniform. Weighting failures by their class sizes and taking expectations gives
+\[
+ h\ge\min\left\{2\C{18}6,\ \C{18}6+2\C{18}5\right\}=35\,700,
+ \qquad e\ge8\,569.
+\]
+Only $2\,600$ exterior seven-sets fail to dominate $O=(3,4,5,7,9,11,13)$. Hence $O\in\F$.
+
+\hd{Tail test.} A member with 27 and six points of $[27]$ is forced. Each partition of the remaining 21 points of $[27]$ into three seven-sets has an absence. Averaging gives at least $\smC{21}7/3=38\,760$ holes inside $[27]$. Thus at least $38\,760+14\,950-q\ge26\,579$ members meet $\{27,28\}$. Only $22\,897$ such sets fail to dominate $T_0=(0,1,3,6,10,15,27)$. Therefore $T_0\in\F$. Both counts are checked by direct enumeration.
+
+\start{03}{From sets to inequalities}
+\hd{Prefixes.} Take four seven-sets, possibly repeated. If for every $0\le t\le29$ the total multiplicity in $[t]$ is at most $t$, they cannot all belong to $\F$. Indeed sort their 28 occurrences, breaking ties arbitrarily. The occurrence of index $j$, counted from zero, has label at least $j$. Replacing these occurrences by their indices gives four disjoint sets, each earlier than or equal to its original. In particular four copies of $(3,7,11,15,19,23,27)$ fit, so this set is absent.
+
+\hd{Boxes.} In addition to $O,T_0$, fix a branch of the binary tests on page 5. Each specified member forces all earlier sets present and each specified absence forces all later sets absent. We also use the following consequence of a specified member $A$. If $4-m$ copies of $A$ and $m$ copies of a set $B$ fit all prefixes, then $B$ is absent. For $1\le m\le3$ let $c_t=t-(4-m)|A\cap[t]|$. If some $c_t<0$ there is no such $B$. Otherwise the test for the $j$th entry of $B$ (here $1\le j\le7$) is
+\[
+             B_j\ \ge\ \max\{t:c_t<mj\}.
+\]
+Indeed $c_t<mj$ forbids the $j$th entry in $[t]$. These tests are also sufficient, by applying the condition with $j=|B\cap[t]|$ whenever this is positive.
+
+Split $[29]$ into consecutive blocks of sizes $(1,1,1,3,3,3,3,3,3,3,3,2)$. The profile $v$ of a seven-set records its occupancies. In lexicographic order there are $16\,050$ profiles indexed from 0. For profile $i$ with occupancies $v_b$ in blocks of sizes $s_b$, write
+\[
+ w_i=\prod_b\C{s_b}{v_b},\qquad z_i=\frac{\#\{\text{absent sets of profile }i\}}{w_i}.
+\]
+By enumerating the $\smC{29}7$ sets, collect lower and upper bounds $\ell_i\le w_i z_i\le u_i$. The lower bound counts forced absences (once per set). The upper bound subtracts forced presences from $w_i$. We need only three kinds of inequalities.
+
+\hd{O. Order.} Profile $a$ precedes $b$ if at every block end it has at least as many points in the prefix. Then $z_a\le z_b$. Choose an independent random permutation within each block and use initial portions of this same permutation for the two local sets. They are nested, so their prefix count difference stays between its endpoint values. Averaging the resulting coordinatewise implication gives the claim.
+
+\hd{D. Two profiles.} Write $A_i$ for the earliest set of profile $i$, obtained by filling each block from the left. If $k$ copies of $A_i$ and $4-k$ copies of $A_j$ fit the prefixes, at least one of the two profiles is entirely absent. For a profile $h$ preceding both, order gives
+\[
+                           1-z_i-z_j+z_h\le0 .
+\]
+This test uses the earliest representatives only. The next rule uses a joint distribution on several profiles.
+
+\start{04}{The forest rule}
+\hd{F. Statement.} Take $r\in\{2,3,4\}$ vertex slots with prescribed profiles, allowing repeats. The first slot has multiplicity $m=5-r$, the others multiplicity one. Put a forest on the slots and prescribe a profile on each edge. Suppose one can sample a uniform representative in every prescribed profile, jointly, so that the vertex occurrences fit all prefixes and each edge representative precedes both endpoint representatives. Then
+\[
+                   1-\sum_{\text{slots }i}z_i+\sum_{\text{edges }h}z_h\le0 . \tag{1}
+\]
+The sums count slots and edges once, regardless of multiplicity. For each sample some vertex is absent. Root its tree there, and root the other trees arbitrarily. Each absent edge forces its child absent. Those children are distinct and exclude the chosen absent root. Taking expectations gives (1).
+
+\hd{Local test.} In a block of size $b$ write $a_i$ for the vertex occupancies. Let $s$ be the length of the preceding prefix less the number of occurrences already used, initially zero. Require nonnegative final slack
+\[
+                   s'=s+b-\sum_i a_i-(m-1)a_1\ge0 .
+\]
+An edge must precede both endpoints in block-end order. Let $I,J,H$ be the cumulative counts of its endpoints and itself just before the block. The corresponding values after the block are $I',J',H'$. Set
+\[
+ h=H'-H,\qquad p=(I'-H)_+,\quad q'=(J'-H)_+,\quad u=(p+q'-h)_+ .
+\]
+Here $x_+=\max(x,0)$. We require in each block
+\[
+                      (m-1)a_1+\sum_{\text{edges}}u\ \le\ s. \tag{2}
+\]
+The verifier tries possible pairs of endpoints and accepts one acyclic assignment satisfying all blocks simultaneously.
+
+\hd{Why the test suffices.} Root each component arbitrarily. Process parents before children, reserving $u$ points of the parent's local set for its child. This is possible since $u\le\min(p,q')$ and $p,q'$ fit the respective endpoint sizes. Fill each vertex with as many unused points as possible and complete it with distinct local points. If the block is not covered, the number of occurrences beyond the first per occupied point is exactly the left side of (2). Every internal prefix then fits. If the block is covered, each suffix of length $l$ uses at least $l$ occurrences, so $s'\ge0$ suffices.
+
+For each edge take $u$ shared points, complete to at least $p$ and $q'$ points from the respective endpoints and fill up to $h$ arbitrarily. This fits since $p,q'\le h$ and $p+q'-u\le h$. The first endpoint can gain at most $a_i-p\le H-I$ points over the edge on any local prefix, and likewise for the second. These properties survive every common permutation of the block. Independent uniform permutations across blocks now give all the required uniform marginals.
+
+\start{05}{The twelve certificates}
+\hd{Arithmetic.} For each leaf multiply $q=\sum_i w_i z_i-\smC{26}7$ by $d=1$ or $2$ and add the listed positive integer multiples of the nonpositive left sides on pages 3 and 4. The resulting affine function $b+\sum_i c_i z_i$ is at most $dq$. Every $w_i$ divides $M=2\cdot3^7=4\,374$. Minimizing each term separately in its box gives
+\[
+ q \ \ge\ \left\lceil\frac{N}{Md}\right\rceil,\quad
+ N=Mb+\sum_i c_i\frac M{w_i}
+ \begin{cases}\ell_i & c_i\ge0,\\ u_i &c_i<0.\end{cases}
+\]
+The lower bound uses integrality of $q$. Each question asks whether a particular set belongs to $\F$, with $+$ for presence and $-$ for absence. A letter omitted from a path is unrestricted on that path.
+
+\begin{center}\small
+\begin{tabular}{@{}cl@{\qquad}cl@{}}
+\toprule
+Test & Set & Test & Set\\
+\midrule
+$P$ & $5,6,13,14,19,20,25$ & $A$ & $6,9,12,15,18,21,24$\\
+$L$ & $1,4,8,11,16,20,27$ & $B$ & $3,9,12,16,19,22,24$\\
+$Q$ & $5,6,11,12,17,18,26$ & $C$ & $4,7,9,12,16,20,25$\\
+$U$ & $5,6,7,8,9,10,11$ & $D$ & $3,6,9,15,18,22,26$\\
+$V$ & $4,7,10,14,18,20,24$ & $E$ & $3,6,10,14,17,21,25$\\
+&& $F$ & $5,7,10,12,15,19,23$\\
+\bottomrule
+\end{tabular}
+
+\vspace{12pt}
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+Leaf & Path & Rows & $N$ & $Md$ & Lower bound\\
+\midrule
+1 & \texttt{P+ A+ L+} & 20\,171 & 132\,550\,624 & 4\,374 & 30\,305\\
+2 & \texttt{P+ A+ L-} & 19\,017 & 130\,034\,952 & 4\,374 & 29\,730\\
+3 & \texttt{P+ A-} & 24\,671 & 144\,716\,640 & 4\,374 & 33\,086\\
+4 & \texttt{P- Q+} & 24\,884 & 238\,213\,620 & 8\,748 & \textbf{27\,231}\\
+5 & \texttt{P- Q- U+ V+ B+} & 17\,609 & 131\,910\,552 & 4\,374 & 30\,158\\
+6 & \texttt{P- Q- U+ V+ B-} & 18\,941 & 123\,304\,212 & 4\,374 & 28\,191\\
+7 & \texttt{P- Q- U+ V- C+ D+} & 20\,336 & 123\,411\,576 & 4\,374 & 28\,215\\
+8 & \texttt{P- Q- U+ V- C+ D-} & 19\,223 & 121\,719\,708 & 4\,374 & 27\,829\\
+9 & \texttt{P- Q- U+ V- C- E+} & 20\,945 & 239\,918\,094 & 8\,748 & 27\,426\\
+10 & \texttt{P- Q- U+ V- C- E- F+} & 16\,868 & 129\,001\,728 & 4\,374 & 29\,493\\
+11 & \texttt{P- Q- U+ V- C- E- F-} & 18\,108 & 120\,277\,494 & 4\,374 & 27\,499\\
+12 & \texttt{P- Q- U-} & 16\,266 & 124\,825\,644 & 4\,374 & 28\,539\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every one of the $2^{11}$ assignments reaches exactly one leaf. Every bound exceeds $27\,131$, contradicting the assumption on page 2. Thus the finite claim holds. The minimum refers to this calculation with its two forced sets. It is not asserted to be sharp in the multi-exterior case.
+
+\hd{Reproduction.} In the accompanying directory run \file{python3 -I -B verify.py}. The script uses Python 3.9 or later and its standard library. The file \file{rows.xz} holds $237\,039$ inequalities, and \file{expected.txt} gives the output without being read by the verifier. Page 9 describes the format. The numerical search that suggested the weights plays no role in their validity.
+
+\start{06}{Recovering a nearly complete support}
+The transfer on page 2 may shrink the support. We show that this cannot conceal a genuinely larger support at the threshold in question.
+
+\hd{Lemma.} Suppose $\F$ has no four disjoint members. If one shift $i\gets j$ produces a family $\G\subseteq\K(Q)$ on 27 points with $t$ holes and $2t<\smC{19}6$, then $\F$ also fits on 27 points.
+
+\hd{Proof.} Only $i\in Q$, $j\notin Q$ needs attention. Otherwise the shift does nothing or the same support still works. Put $D=Q\setminus\{i\}$, of size 26. For each six-set $U\subset D$ with $U+i\in\G$, exactly one of $U+i,U+j$ was in $\F$, where $+$ denotes adjoining a point. Call the respective classes of bases red and blue. If disjoint bases of opposite colours could be completed by two disjoint members on their complement in $D$, those two members would be unchanged in $\F$, giving a forbidden matching.
+
+Fix a red $U$ and set $W=D\setminus U$, of size 20. At most $t$ six-sets in $W$ are not red. To see this, count a missing $i$-extension as one hole through $i$. For a blue $V\subset W$, every partition of $W\setminus V$ into two seven-sets has at least one hole, giving at least $\smC{14}7/2$ distinct holes in $W$. Conversely a hole in $W$ is disjoint from at most $\smC{13}6$ choices of $V$. Since
+\[
+                     \tfrac12\C{14}7=\C{13}6,
+\]
+the number of blue bases in $W$ is bounded by the number of holes there. The two hole counts are disjoint. In particular every red base has at most $t$ non-red neighbours among all six-sets disjoint from it in $D$. The same argument applies with the colours exchanged.
+
+If both colours occur, choose red $U$ and blue $V$ minimizing $a=|U\setminus V|>0$. Choose $x\in V\setminus U$ and a permutation $\sigma$ of $D$ carrying $U$ to $V$ and fixing all points outside $U\cup V$. There are $\smC{19}6$ six-sets $Z$ avoiding $U$ and $x$. At most $t$ are not red. Also, at most $t$ have $\sigma Z$ not blue, since $\sigma Z$ avoids $V$ and the map is injective. By hypothesis some $Z$ is red with $\sigma Z$ blue. Every point in $Z\setminus\sigma Z$ lies in $V\setminus U$ and differs from $x$, so
+\[
+                          |Z\setminus\sigma Z|\le a-1 .
+\]
+This contradicts minimality. With only one colour the original family fits on $Q$ or on $D\cup\{j\}$. \hfill$\square$
+
+\hd{Application.} At size at least $875\,849$, any such support has at most $12\,181$ holes, and $24\,362<27\,132=\smC{19}6$. One can reverse relabellings and remove added members without enlarging the support. Throughout the reversal the size is at least the initial size. The lemma therefore applies to the whole transfer.
+
+\start{07}{The first alternative and equality}
+\hd{One exterior.} In the shifted problem on 29 points, suppose $E$ is the only exterior. There are 19 ordinary points outside $E\cup[3]$. Assign a uniformly random ordered triple of disjoint six-sets on them to the three centres $0,1,2$. Some extension is absent, since otherwise the three extensions and $E$ are disjoint. Thus $h\ge\smC{19}6$, giving $q\ge27\,131$.
+
+In equality every trial loses exactly one extension and there are no other holes meeting $[3]$. Two six-sets differing in one point leave 12 ordinary points for the same two other bases. Hence the absence indicator for a given centre is constant under a single exchange and thus on all six-sets. One centre loses every such extension, the others lose none. The family is $\HH$.
+
+\hd{Reversing a shift into $\HH$.} We spell out the inverse argument of [2] at $n\ge29$. Put $D=[n]\setminus(X\cup\{c\}\cup E)$, so $|D|\ge19$. For a shift $i\gets j$ ending in $\HH$, the only choices concern bases $U$ avoiding $i,j$ for which $U+i$ is present and $U+j$ is absent. Colour these as on page 6. Join two disjoint bases if there are two disjoint members of $\HH$ avoiding both bases and $i,j$. These members are unchanged, so adjacent bases have the same colour.
+
+The roles in decreasing order are $X,c,E,D$. For two equal roles there are no choices. For distinct roles the reverse order cannot occur, since a $j$-only extension would remain. Write $E',D'$ for the parts left after excluding $i,j$. All bases below avoid the remaining free centres. The forward orders give the following connected graphs.
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item For $c$ against $E$ or $D$, bases meet $E'$ and leave a point of $E'$ unused. Those using one point of $E'$ and five of $D'$ form a connected core. Any two have a common disjoint neighbour of the same form. Every base has a neighbour in that core. Use the two free centres separately for the completion.
+\item For $E$ against $D$, the base $E\setminus\{i\}$ is adjacent to all others, which take $c$ and five points of $D'$. Use both free centres again.
+\item For $X$ against $c$, the bases are all six-sets of $D$. Complete any disjoint pair with $E$ and a set through the remaining free centre.
+\item For $X$ against $E$, bases avoid $c$ and exclude $E\setminus\{j\}$. Join each to a disjoint base in $D'$. Use $c$ with an unused point of $E'$ and the other free centre separately.
+\item For $X$ against $D$, bases avoiding $c$ leave a point of $E$ unused. Bases using $c$ avoid $E$. Join each to a disjoint base in $D'$. Use $c$ with an unused point of $E$ in the first case, and $E$ itself in the second, plus the other free centre.
+\end{itemize}
+Indeed $|E'|\ge6$, $|D'|\ge18$ and at least 15 points remain for each completion by two seven-sets. The pure $D'$ bases in the last three cases are connected by common disjoint neighbours. Hence all choices agree and the preimage is $\HH$ up to relabelling.
+
+\start{08}{From 29 points to all larger ground sets}
+\hd{Conclusion at 29.} Start with any admissible family of size at least $875\,849$. Apply the reduction on page 2. If the result fits on 27 points, the original does too by page 6. Otherwise the calculation on pages 2--5 forces one exterior. By page 7 the result is exactly $\HH$ and has size $875\,849$. No addition has occurred, and all reverse shifts preserve its type.
+
+Thus the maximum outside 27 points is $875\,849$. The maximum with no support condition is $\smC{27}7=888\,030$, attained only by $\K(Q)$. Embedding a family on 28 points into 29 by adjoining an unused point proves the corresponding assertion at 28.
+
+\hd{The shadow step.} We adapt the missing-set argument of [6,7] and the expansion lemma of [8]. The exact shadow size matters here. For $r=k-1$ the bound stated in [8, Lemma 2.2] permits one extra member in the link. We keep the full shadow by checking the last incomplete level directly. We prove the assertion for $n+1$ inductively, starting with $n=29$. By transfer, it is enough to consider a shifted admissible family $\F$ of size at least $H(n+1)$. Write $\G$ for its members missing the last point $n$, and $\J$ for the six-sets obtained by deleting $n$ from the other members. The first exterior $\{3,\ldots,9\}$ is present by shifting. It forces all seven-sets of $[10]$ in $\G$, so $\G$ is admissible. Also $\G$ uses at least 28 points. Indeed if $\J$ is nonempty then \emph{every} completion of any $U\in\J$ by a point of $[n]\setminus U$ belongs to $\G$ by shifting. Otherwise $\G=\F$ has size at least $H(30)>888\,030$ since $H$ is strictly increasing by inclusion of the models on nested ground sets.
+
+Let $Y=\smC{[n]}7\setminus\G$ and let $\partial Y$ consist of all six-sets contained in its members. By the base case or the induction hypothesis, with $a=n-3$ and $b=n-10$,
+\[
+           |Y|\ge \C a7+\C b6-1,\qquad \J\cap\partial Y=\varnothing .
+\]
+By Kruskal--Katona [3], the smallest possible shadow is attained by an initial colex segment. At the displayed size this consists of all seven-sets of $[a]$, followed by $a$ adjoined to all but the last six-set of $[b]$. The latter six-sets still cover every five-set of $[b]$, since each has $b-5\ge2$ extensions. Consequently
+\[
+  |\partial Y|\ge\C a6+\C b5,\qquad
+  |\F|=|\G|+|\J|\le H(n)+\C n6-\C a6-\C b5=H(n+1).
+\]
+At $29\to30$ these two lower bounds are $684\,931$ absences and $241\,858$ members of the shadow. Hence at most $233\,162$ members use the new point.
+
+\hd{Equality.} Here $\G=\HH(X,c,E)$ by induction. A six-set in $\J$ must meet $X$, or contain $c$ and meet $E$. Otherwise completing it by an unused ordinary point gives an absence in $\G$. All six-sets of the stated types permit every completion, and they number exactly $\smC n6-\smC a6-\smC b5$. Equality therefore forces all of them. We recover $\HH$ on $n+1$ points without any uniqueness assumption in Kruskal--Katona. There were no additions, so page 7 reverses the shifts. This proves Theorem~1. \hfill$\square$
+
+\start{09}{Counting, distance and independent checks}
+\hd{Labelled count.} At 29 points let $0\le j\le12\,181$. The number of admissible families of size $888\,030-j$ is
+\[
+         406\C{888\,030}j+\mathbf{1}_{\{j=12\,181\}}\,7\,210\,803\,600.
+\]
+Indeed $\smC{29}2=406$ choices of support yield distinct deletions since the size exceeds $\smC{26}7$. Every triple misses at least $\smC{24}7-j>0$ members. At the endpoint the additional copies of $\HH$ number $\smC{29}2\cdot27\smC{26}7$. In $\HH$ the two full stars identify $X$. Outside those stars $c$ has strictly largest degree, leaving $E$ as the unique member missing $c$.
+
+\hd{Corollary 2.} Let $n\ge29$ and let $\F$ have matching number at most three, now allowing three-point covers. Then $q=B(n)-|\F|\ge0$ and
+\[
+            325\min_{|S|=3}|\F\mathbin{\triangle}\D(S)|\ \le\ 15\,373q .
+\]
+For $q>0$ equality holds precisely for $\K(Q)$ on 29 points. This extends the distance formula of [2] to rank seven.
+
+\hd{Proof.} The distance for $S$ is $q+2e(S)$ with $e(S)$ the number of members avoiding $S$. A covering triple gives minimum distance $q$. Otherwise apply Theorem 1. At $n=29$ on 27 points choose $S$ inside the support, giving
+\[
+       1+2e(S)/q\le 1+2\C{24}7/14\,950=15\,373/325 .
+\]
+Only the full family can attain this ratio, and a triple inside its support is best. In all other cases use the average $p|\F|$, with $p=\smC{n-7}3/\smC n3$. At 29, $1+2(110/261)\cdot875\,849/27\,131<15\,373/325$. For $n\ge30$,
+\[
+ p|\F|\le pB(n)\le\frac{21}{n}\C{n-3}7
+ \le 3\C{n-4}6 \le18\left(\C{n-10}6-1\right)\le18q.
+\]
+Use $B(n)\le3\smC{n-1}6$ and $\smC{m+6}j+6\le6\smC mj$ for $m\ge20$, $1\le j\le6$. Check at 20 and induct by Pascal's identity, using $1\le6$ in degree zero. Hence the ratio is at most $37$. \hfill$\square$
+
+\hd{Checking a row.} Each \file{leaf} header gives its number and $d$. Row \file{O h u v} adds $h(z_v-z_u)$. Row \file{D k h i j w} adds $h(1-z_i-z_j+z_w)$ with multiplicity $k$ at $i$. Row \file{F r h} is followed by $r$ vertex indices and then zero or more edge indices. It adds $h$ times (1). Slots are ordered, with the repeated slot first. All $h$ are positive integers. The checking code rebuilds all profile sizes and boxes, searches for the required forests and evaluates the sums on page 5. The proof of the rules, reductions, inverse steps and shadow argument is written mathematics.
+
+\start{10}{Sources and scope of the review}
+\hd{Review question.} The central question is whether every admissible family on 29 points with at least $875\,849$ members either fits on 27 points or is the stated exceptional construction. The only computer-assisted inequality needed is the finite claim on page 2. A reader can review the transfer, sampling and inverse arguments separately. The larger cases use the classical shadow theorem.
+
+\hd{Related work and credit.} The constructions and predicted optimum sizes occur in the prior literature. The transfer, the two-mark estimate, the strategy of using block profiles and individual pivots, and the inverse argument for $\HH$ build on Lopez [2]. The comparison with earlier work concerns the restricted problem. An ordinary matching maximum permits a covering triple and need not give the bound here. The local stability result in the appendix of Yang [4] applies when a sufficiently close support has already been found. Our support conclusion starts from size alone.
+
+The search also drew on Hjulskov's analysis of two obstructions in rank eight [5]. This version uses two forced sets, a different block partition and set of branches, a forest inequality and new integer witnesses. The finite calculation for Theorem 1 uses no spectral estimates or certificates from a lower rank. We make no claim of priority.
+
+\hd{Checks and limitations.} Two local implementations, in Python and C++, obtained the same rational lower bounds. The included Python verifier is sufficient for replay. Computations do not certify the surrounding written proof. Parts of the support argument have been formalized in Lean, but no complete formalization or external peer review is claimed.
+
+\hd{Disclosure.} This working manuscript was prepared using OpenAI Codex and AI agents for research, proof development, computations, drafting and internal checks. Diego Roldan coordinated the work and has not independently checked the mathematics. See the accompanying scope note.
+
+\hd{References.}\par
+{\small
+[1] P. Frankl and A. Kupavskii. \emph{Families with no $s$ pairwise disjoint sets}. \source{https://arxiv.org/abs/1607.06122v2}{arXiv:1607.06122v2}, Conjecture~3.\par
+[2] J. Lopez. \emph{Six- and seven-sets with no four pairwise disjoint members}. 15 December 2026. \source{https://github.com/Javilop/erdos-1020-six-sets/blob/cecc1105fd6f865d55176f30244e2793e35e76ed/paper.tex\#L767-L779}{Revision cecc1105, restricted rank seven}. \source{https://airr.science/papers/ARR-2026-0GVZZ1QN729CJ8KD/versions/v1/}{AIRR v1}.\par
+[3] O. Serra and Ll. Vena. \emph{On the extremal families for the Kruskal--Katona theorem}. \source{https://arxiv.org/pdf/2305.10152\#page=2}{arXiv:2305.10152}, Theorem 1 and the colex description on p.~3.\par
+[4] J. Yang. \emph{The Erd\H os Matching Problem for $2\le s\le14$}. \source{https://doi.org/10.5281/zenodo.25443111}{Version 1.0.1}, 20 December 2026, Appendix B, Theorem~A.\par
+[5] R. Hjulskov. \emph{Eight-sets with no four pairwise disjoint members}. \source{https://airr.science/papers/ARR-2026-4F0GA32BC98BY977/versions/v2/}{AIRR v2}, with the \source{https://github.com/rasmushjulskov/erdos-1020-eight-sets/blob/99d236427fbf394ee74c4f0e964c73a0516d3d44/paper/structural/note.typ}{structural note}, revision 99d23642.\par
+[6] J. Wen and B. Lv. \emph{The Erd\H os matching theorem for large $s$}. \source{https://arxiv.org/pdf/2612.23585\#page=12}{arXiv:2612.23585}, end of Section 3.2.\par
+[7] E. Iarovikova et al. \emph{The Erd\H os matching conjecture for large $n$}. \source{https://arxiv.org/pdf/2612.23446\#page=5}{arXiv:2612.23446}, Lemma~4.\par
+[8] H. Lu, Y. Wang and X. Yu. \emph{On stability of rainbow matchings}. \source{https://arxiv.org/pdf/2302.06146\#page=4}{arXiv:2302.06146}, Lemma~2.2.\par}
+{\footnotesize\color{quiet}Adapted materials where applicable \copyright{} 2026 Javi Lopez and \copyright{} 2026 Rasmus Hjulskov, \source{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The changes and uses are described above. The accompanying code and witness tables were prepared locally.\par}
+\end{document}
